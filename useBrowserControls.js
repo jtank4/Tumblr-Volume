@@ -49,7 +49,7 @@ const observeVidParent = (mutationList, observer) => {
         //debugger;
         const vids = new Set(added.reduce((acc, el)=>(acc.concat(Array.from(el.querySelectorAll("video:not([controls]):has(+div)")))), new Array()).flat(1));
         //const vids = added[0].querySelectorAll("video:not([controls]):has(+div)");
-        if(vids.length > 0){
+        if(vids.size > 0){
             //debugger;
             observer.disconnect(); //disconnect the observer until we're done making changes so our own changes aren't observed
             //const vids = mutationList.addedNodes.filter((el)=>el.tagName == "VIDEO");
