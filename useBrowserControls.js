@@ -9,8 +9,12 @@
 // @updateURL https://update.greasyfork.org/scripts/613329/Tumblr%20Volume.meta.js
 // ==/UserScript==
 
+//Test pages (works on both)
+//https://www.tumblr.com/tagged/videos
+//https://www.tumblr.com/tiktoksthataregood-ish/820943412655276032
+
 //const vidObserverConfig = {attributeFilter:["data-video-player-controls"], subtree:true};
-const volume = .5;
+const volume = .5; //set to your preferred default volume level from 0 to 1, inclusive
 const vidObserverConfig = {attributes:true, childList:true, subtree:true};
 const bodyObserverConfig = {childList: true, subtree:true};
 
@@ -55,7 +59,6 @@ const observeVidParent = (mutationList, observer) => {
             //const vids = mutationList.addedNodes.filter((el)=>el.tagName == "VIDEO");
             for (const vid of vids){
                 vid.setAttribute("controls", "true");
-                vid.volume = volume; //doesnt work, I think this might need to be done after the clone is appended
                 const vidParent = vid.parentNode;
                 const siblings = vidParent.querySelectorAll(":scope > :not(video)");
                 for (const sibling of Array.from(siblings)){
@@ -66,6 +69,7 @@ const observeVidParent = (mutationList, observer) => {
                 const parentDiv = vid5upDiv.parentNode;
                 parentDiv.removeChild(vid5upDiv);
                 parentDiv.appendChild(vid5upDivClone);
+                (parentDiv.querySelector("video[controls]")).volume = volume; //doesnt work, I think this might need to be done after the clone is appended
                 //vid.nextSibling.setAttribute("data-video-player-controls", "false"); //setting this to false beforehand doesn't affect anything, tumblr changes the value when you hover over the video
                 //const vidObserver = new MutationObserver((mutationList, observer)=>forceDefaultControls(mutationList, observer, vid.parentNode));
                 //vidObserver.observe(vid.parentNode, vidObserverConfig);
@@ -83,4 +87,4 @@ const observeVidParent = (mutationList, observer) => {
 const bodyObserver = new MutationObserver(observeVidParent);
 bodyObserver.observe(document.body, bodyObserverConfig);
 //Do a first check for videos added before this script runs
-//observeVidParent({addedNodes:document.body}, bodyObserver);
+observeVidParent({addedNodes:document.body}, bodyObserver);
